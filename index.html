@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso - Mi Agenda Personal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .auth-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+        }
+        .auth-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .auth-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--border);
+        }
+        .auth-switch {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        .auth-switch button {
+            flex: 1;
+        }
+        .auth-msg {
+            margin-top: 0.9rem;
+            font-size: 0.88rem;
+            text-align: center;
+            color: var(--danger);
+            min-height: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-header">
+                <img src="Logo-Agenda.png" alt="Logo Mi Agenda" class="auth-logo">
+                <h1>Mi Agenda</h1>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Iniciá sesión o creá tu cuenta</p>
+            </div>
+
+            <div class="auth-switch">
+                <button type="button" id="tab-login" class="btn-primary">Iniciar sesión</button>
+                <button type="button" id="tab-register" class="btn-secondary">Registrarse</button>
+            </div>
+
+            <form id="form-auth">
+                <div class="form-group">
+                    <label for="auth-user">Usuario o correo *</label>
+                    <input type="text" id="auth-user" placeholder="Ej: Nombre o correo@ejemplo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="auth-pass">Contraseña *</label>
+                    <input type="password" id="auth-pass" placeholder="Mínimo 8 caracteres" minlength="8" required>
+                </div>
+                <button type="submit" id="btn-auth-submit" class="btn-primary" style="width: 100%;">
+                    Entrar
+                </button>
+                <div id="auth-msg" class="auth-msg"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SDK Web de Appwrite -->
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@14.0.1"></script>
+    <script src="appwrite-config.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>
